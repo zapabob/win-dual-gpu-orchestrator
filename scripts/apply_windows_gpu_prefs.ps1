@@ -14,16 +14,12 @@ $ErrorActionPreference = 'Stop'
 if (-not $SkipEnvVars) {
     $envMap = @{
         'CUDA_DEVICE_ORDER'       = 'PCI_BUS_ID'
-        'STRATA_PHOTON_KV'        = '1'
-        'STRATA_HP_LIGHTCONE'     = '1'
-        'STRATA_HP_RESIDUAL'      = '1'
-        'STRATA_GDN_STRICT_FP32'  = '1'
         'HF_XET_HIGH_PERFORMANCE' = '1'
     }
     foreach ($kv in $envMap.GetEnumerator()) {
         [Environment]::SetEnvironmentVariable($kv.Key, $kv.Value, 'User')
     }
-    Write-Output 'Updated persistent User environment variables for PCI_BUS_ID & Strata v0.11.22 defaults.'
+    Write-Output 'Updated persistent User environment variables (CUDA_DEVICE_ORDER=PCI_BUS_ID, HF_XET_HIGH_PERFORMANCE=1).'
 }
 
 $regPath = 'HKCU:\Software\Microsoft\DirectX\UserGpuPreferences'
