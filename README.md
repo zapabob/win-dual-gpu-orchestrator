@@ -23,6 +23,19 @@ It automates three complementary layers so your primary GPU stays 100% dedicated
    - **Game / VR / Blender active (`gaming` / `vrchat` mode)**: Isolates local AI (`strata.exe`) to the secondary GPU (`CUDA_VISIBLE_DEVICES=1`) so the primary GPU keeps 100% VRAM headroom.
    - **Idle (`dual-p2p-si` mode)**: Launches Strata across both GPUs (`CUDA_VISIBLE_DEVICES=0,1`, `--layer-split auto --ple-io direct --vram-reserve-mib 1536`) for unified 2-GPU Pseudo-P2P/SI inference (e.g., 21.6 GiB usable VRAM, 267+ tok/s on Qwen4-35B-A3B).
 
+4. **Header-only C++20 / CUDA 13.5 Pseudo-P2P, Pseudo-SI & Ampere `sm_86` Compat Library (`include/`)**
+   - `include/strata/comm/win_pseudo_p2p_si.hpp`: Chunk-pipelined async D2H→H2D `PseudoP2PChannel` over portable page-locked staging rings (double-buffered CUDA Event sync, zero CPU spin-wait) + unified `PseudoSIFabric` VRAM/slot/layer mapper + Win32 `PCI_BUS_ID` environment propagation.
+   - `include/strata/kernels/sm86_blackwell_compat.hpp`: Ampere `sm_86` NVFP4 / Blackwell compatibility layer for mixed-architecture `sm_120` + `sm_86` rigs.
+   - Standalone `CMakeLists.txt` with CPU unit tests (`win_pseudo_p2p_si_cpu_test`, `sm86_blackwell_compat_test`) and live 2-GPU CUDA verification (`win_pseudo_p2p_si_cuda_test`).
+
+## Build & Test C++20 / CUDA
+
+```powershell
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCUDAToolkit_ROOT="C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.5"
+cmake --build build --parallel 6
+ctest --test-dir build --output-on-failure -V
+```
+
 ## Quick Start
 
 ```powershell

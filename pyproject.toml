@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "win-dual-gpu-orchestrator"
-version = "0.1.0"
+version = "0.2.0"
 description = "Windows Dual-GPU DirectX preference, Lossless Scaling preset, and game/VR/Blender-aware 1-GPU/2-GPU Pseudo-P2P/SI orchestrator"
 readme = "README.md"
 license = { text = "MIT" }

@@ -21,6 +21,19 @@ Windows の異種 2-GPU 構成（例: **RTX 5060 Ti 16GB `sm_120`** + **RTX 3080
    - **ゲーム・VR・Blender 起動中**: AI 側を自動でサブ GPU（`CUDA_VISIBLE_DEVICES=1`）へ退避し、メイン GPU の VRAM を 100% 確保。
    - **非起動時**: 自動で **2-GPU Pseudo-P2P/SI 統合モード**（`CUDA_VISIBLE_DEVICES=0,1`, `--layer-split auto --ple-io direct --vram-reserve-mib 1536`）へ復帰。
 
+4. **C++20 / CUDA 13.5 疑似 P2P・疑似 SI & Ampere `sm_86` 互換ライブラリ (`include/`)**
+   - `include/strata/comm/win_pseudo_p2p_si.hpp`: ポータブル Pinned Host ステージングリング上の非同期チャンクパイプライン D2H→H2D 転送（`PseudoP2PChannel`、ダブルバッファ CUDA Event 同期・ゼロ CPU スピンウェイト）、異種 GPU 統合 VRAM/スロットマッパー（`PseudoSIFabric`）、Win32 `PCI_BUS_ID` 環境ブロック伝播。
+   - `include/strata/kernels/sm86_blackwell_compat.hpp`: `sm_120` + `sm_86` 混在環境向け Ampere NVFP4 / Blackwell 互換層。
+   - 単体 `CMakeLists.txt` により CPU 単体テスト＋実機 2-GPU CUDA ライブ検証（`win_pseudo_p2p_si_cuda_test`）を直接ビルド・実行可能。
+
+## C++20 / CUDA ビルド＆テスト
+
+```powershell
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCUDAToolkit_ROOT="C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.5"
+cmake --build build --parallel 6
+ctest --test-dir build --output-on-failure -V
+```
+
 ## クイックスタート
 
 ```powershell
