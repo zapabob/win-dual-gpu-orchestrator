@@ -1,5 +1,7 @@
 # win-dual-gpu-orchestrator
 
+![win-dual-gpu-orchestrator バナー](docs/images/win-dual-gpu-orchestrator-banner.jpg)
+
 [English README](README.md)
 
 Windows の異種 2-GPU 構成（例: **RTX 5060 Ti 16GB `sm_120`** + **RTX 3080 10GB `sm_86`**）を、普段のゲーム・VRChat・3D 描画・配信・ローカル AI で無駄なく使い切るためのオーケストレーションツール群です。

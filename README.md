@@ -1,5 +1,7 @@
 # win-dual-gpu-orchestrator
 
+![win-dual-gpu-orchestrator banner](docs/images/win-dual-gpu-orchestrator-banner.jpg)
+
 [日本語 README](README.ja.md)
 
 Windows Dual-GPU orchestration toolkit for heterogeneous WDDM GPU rigs (e.g., **RTX 5060 Ti 16GB `sm_120`** + **RTX 3080 10GB `sm_86`**).
